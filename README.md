@@ -2,18 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
-  <img src="docs/readme/banner-light.svg" alt="saucedemo-playwright-ts. End-to-end test framework for an e-commerce checkout across Chromium, Firefox and WebKit." width="100%">
+  <img src="docs/readme/banner-light.svg" alt="saucedemo-playwright-ts. End-to-end checkout tests for six user personas across Chromium, Firefox and WebKit" width="100%">
 </picture>
 
 End-to-end test framework for an e-commerce checkout, covering six seeded user personas across Chromium, Firefox and WebKit, with seeded defects tracked as expected failures.
 
-[![E2E](https://github.com/rohi-mahajan6/saucedemo-playwright-ts/actions/workflows/e2e.yml/badge.svg)](https://github.com/rohi-mahajan6/saucedemo-playwright-ts/actions/workflows/e2e.yml)
-[![Report](https://img.shields.io/badge/report-live-brightgreen)](https://rohi-mahajan6.github.io/saucedemo-playwright-ts/)
-[![Top language](https://img.shields.io/github/languages/top/rohi-mahajan6/saucedemo-playwright-ts)](https://github.com/rohi-mahajan6/saucedemo-playwright-ts)
-[![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev)
-[![ESLint](https://img.shields.io/badge/ESLint-4B32C3?logo=eslint&logoColor=white)](https://eslint.org)
-[![Prettier](https://img.shields.io/badge/Prettier-1A2B34?logo=prettier&logoColor=white)](https://prettier.io)
-[![License: MIT](https://img.shields.io/github/license/rohi-mahajan6/saucedemo-playwright-ts)](LICENSE)
+[![E2E](https://github.com/rohi-mahajan6/saucedemo-playwright-ts/actions/workflows/e2e.yml/badge.svg)](https://github.com/rohi-mahajan6/saucedemo-playwright-ts/actions/workflows/e2e.yml) [![Report](https://img.shields.io/badge/report-live-brightgreen)](https://rohi-mahajan6.github.io/saucedemo-playwright-ts/) [![Top language](https://img.shields.io/github/languages/top/rohi-mahajan6/saucedemo-playwright-ts)](https://github.com/rohi-mahajan6/saucedemo-playwright-ts) [![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev) [![ESLint](https://img.shields.io/badge/ESLint-4B32C3?logo=eslint&logoColor=white)](https://eslint.org) [![Prettier](https://img.shields.io/badge/Prettier-1A2B34?logo=prettier&logoColor=white)](https://prettier.io) [![License: MIT](https://img.shields.io/github/license/rohi-mahajan6/saucedemo-playwright-ts)](LICENSE)
 
 ![One headed Playwright run of the checkout smoke test](docs/readme/demo.gif)
 
