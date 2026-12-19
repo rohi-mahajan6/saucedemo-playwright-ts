@@ -1,11 +1,40 @@
 # saucedemo-playwright-ts
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
+  <img src="docs/readme/banner-light.svg" alt="saucedemo-playwright-ts. End-to-end test framework for an e-commerce checkout across Chromium, Firefox and WebKit." width="100%">
+</picture>
+
 End-to-end test framework for an e-commerce checkout, covering six seeded user personas across Chromium, Firefox and WebKit, with seeded defects tracked as expected failures.
 
 [![E2E](https://github.com/rohi-mahajan6/saucedemo-playwright-ts/actions/workflows/e2e.yml/badge.svg)](https://github.com/rohi-mahajan6/saucedemo-playwright-ts/actions/workflows/e2e.yml)
 [![Report](https://img.shields.io/badge/report-live-brightgreen)](https://rohi-mahajan6.github.io/saucedemo-playwright-ts/)
+[![Top language](https://img.shields.io/github/languages/top/rohi-mahajan6/saucedemo-playwright-ts)](https://github.com/rohi-mahajan6/saucedemo-playwright-ts)
+[![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev)
+[![ESLint](https://img.shields.io/badge/ESLint-4B32C3?logo=eslint&logoColor=white)](https://eslint.org)
+[![Prettier](https://img.shields.io/badge/Prettier-1A2B34?logo=prettier&logoColor=white)](https://prettier.io)
+[![License: MIT](https://img.shields.io/github/license/rohi-mahajan6/saucedemo-playwright-ts)](LICENSE)
+
+![One headed Playwright run of the checkout smoke test](docs/readme/demo.gif)
+
+One headed run of the UI test "user can buy two products and totals add up", recorded in Chromium with docs/readme/demo.config.ts at 300 ms per action.
 
 > ⚠️ The target app is a **public third-party demo** ([SauceDemo](https://www.saucedemo.com)) used for practice. This project is not affiliated with Sauce Labs. No load testing is run against the public site.
+
+## Contents
+
+- [1. Problem statement](#1-problem-statement)
+- [2. Application under test](#2-application-under-test)
+- [3. What's automated](#3-whats-automated)
+- [4. Architecture](#4-architecture)
+- [5. Tech stack](#5-tech-stack)
+- [6. Execution evidence](#6-execution-evidence)
+- [7. Known defects / findings](#7-known-defects--findings)
+- [Quick start](#quick-start)
+- [8. Run locally](#8-run-locally)
+- [9. CI/CD](#9-cicd)
+- [10. Responsible use](#10-responsible-use)
+- [11. What I'd do next](#11-what-id-do-next)
 
 ## 1. Problem statement
 
@@ -19,6 +48,14 @@ Validate an e-commerce checkout across six user personas and three browsers, and
 | Type        | Web (single-page app)                                                                                           |
 | Credentials | Public demo credentials, read from `.env` locally and from the `SAUCE_PASSWORD` secret in CI. Never hard-coded. |
 | Environment | `public` only. SauceDemo has no backend and no shared data, so every run is isolated.                           |
+
+![SauceDemo product list as standard_user](docs/readme/app-inventory.png)
+
+The SauceDemo product list after logging in as `standard_user`.
+
+![SauceDemo checkout overview with two items](docs/readme/app-checkout-overview.png)
+
+Checkout overview with two items in the cart, the page where the checkout tests check subtotal, tax and total.
 
 ## 3. What's automated
 
@@ -53,6 +90,22 @@ That's 24 tests, each run in all three browsers: 72 test runs plus one login set
 ├── .github/workflows/e2e.yml
 └── playwright.config.ts
 ```
+
+```mermaid
+flowchart LR
+  S[setup project<br/>auth.setup.ts] -->|storageState| C[chromium]
+  S --> F[firefox]
+  S --> W[webkit]
+  C --> APP[SauceDemo<br/>public site]
+  F --> APP
+  W --> APP
+  C -->|blob report| M[merge job]
+  F -->|blob report| M
+  W -->|blob report| M
+  M -->|HTML report| P[GitHub Pages]
+```
+
+Built from `playwright.config.ts` and `.github/workflows/e2e.yml`.
 
 - **Page Object Model.** Locators and page actions live in `src/pages`, and specs read as user steps. The header (cart badge, menu) is a shared component, since it appears on every page.
 - **Custom fixtures.** Specs receive ready-made page objects and a `loginAs(persona)` helper instead of building them in each test.
@@ -92,6 +145,14 @@ All three browsers passed. The 12 known-defect runs (4 tests × 3 browsers) fail
 | Scheduled runs (cron) | `30 0 * * *` UTC = 06:00 IST                                                                                |
 | Run history           | [Actions](https://github.com/rohi-mahajan6/saucedemo-playwright-ts/actions/workflows/e2e.yml)               |
 
+![Live HTML report on GitHub Pages](docs/readme/pages-report.png)
+
+The live report on GitHub Pages, as deployed by the scheduled run on 2026-12-19.
+
+![GitHub Actions page of a green scheduled e2e.yml run on main](docs/readme/ci-run.png)
+
+The public page of [run 50449426129](https://github.com/rohi-mahajan6/saucedemo-playwright-ts/actions/runs/50449426129): the daily scheduled `e2e.yml` run on `main`, commit `b78d83e`, all three browser jobs, the merge and the Pages deploy green.
+
 ## 7. Known defects / findings
 
 Defects seeded into the `problem_user` persona. Each one was observed on 2026-11-24 in Chromium, Firefox and WebKit, and the test fails on the assertion that targets it.
@@ -111,6 +172,34 @@ The four defect tests above are in `tests/personas/problem-user.spec.ts`.
 
 - `error_user`: choosing a sort option shows a browser alert: "Sorting is broken! This error has been reported to Backtrace."
 - `performance_glitch_user`: login took about 5.8 s in one measured run, against about 0.8 s for `standard_user`. The login test allows up to 15 s for this persona and records the duration as an annotation in the report.
+
+## Quick start
+
+The commands from [8. Run locally](#8-run-locally), one at a time, with the output I got on a local run. The repo was already cloned and `.env` already set.
+
+1. Install the dependencies.
+
+   ```bash
+   npm ci
+   ```
+
+   Prints a line like `added ... packages, and audited ... packages`.
+
+2. Install the browsers.
+
+   ```bash
+   npx playwright install
+   ```
+
+   Prints nothing when the browsers are already installed.
+
+3. Run all browsers.
+
+   ```bash
+   npm test
+   ```
+
+   Ends with `73 passed`.
 
 ## 8. Run locally
 
